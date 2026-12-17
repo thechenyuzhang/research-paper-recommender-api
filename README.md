@@ -1,9 +1,15 @@
-# Research paper recommender · API repository
+# What would make a paper recommendation explainable?
 
-This repository reserves the API side of a paper recommendation project. The default branch contains this note only. The [separate research paper recommender project](https://github.com/thechenyuzhang/research-paper-recommender-sys) is a better starting point for readers looking for the interface.
+[Open the discovery interface](https://github.com/thechenyuzhang/research-paper-recommender-sys) · **Proposed API example**
 
-## What would establish an API contract?
+A reader asks for work on “feedback” and “programming.” Before implementing a ranking service, a reviewer could try this tiny fixture with a transparent rule. Award one point per distinct query term present in the title, ignoring case. Break ties by ID.
 
-A useful first example would pair a short research interest with an ordered list of paper identifiers. The example should explain which corpus was searched, how ties were resolved and how the service represents an empty result. Keep a fixture small enough that another person can check the order by hand.
+| Fictional paper | Matched terms | Score |
+| --- | --- | ---: |
+| P02 · Feedback in programming labs | Both | 2 |
+| P01 · Writing feedback | feedback | 1 |
+| P03 · Programming with loops | programming | 1 |
 
-There is no server entry point, index, route specification or benchmark in this repository. No credentials or local services are needed to inspect it.
+The expected order is `P02, P01, P03`. For an unrelated query the service would return an empty list. This exercise exposes an immediate limitation. A strong paper on “formative code review” could score zero.
+
+The repository holds the proposed contract only. The linked dashboard uses sample rows. There is no runnable ranking service or measured retrieval quality here.
